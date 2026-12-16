@@ -29,9 +29,9 @@ MIN_AREA = 400
 EPSILON_FACTOR = 0.02
 
 # Parâmetros do algoritmo GBPF
-R_MIN = 16
+R_MIN = 15
 BIAS = 0.35
-MAX_ITER = 6000
+MAX_ITER = 12000
 PASSO_VALIDACAO = 0.5
 
 # Raio de exclusão ao redor do robô para ignorar obstáculos falsos
@@ -415,8 +415,8 @@ class HLCConfig:
     eps_th: float = mt.pi / 90.0        # [rad] ~ 2 graus
 
     # --- Ganhos (roteiro Sec. 4.5 / 5.5) ---
-    k_l: float = 0.1
-    k_th: float = 0.2
+    k_l: float = 0.2
+    k_th: float = 0.4
 
     # --- Limitação de aceleração
     a_max: float = 0.15       # m/s²
@@ -427,11 +427,11 @@ class HLCConfig:
     delta_regiar: float = 0.45          # rad ~ 25.8 graus (ANDAR -> GIRAR)
 
     # --- Saturações: controlador de POSIÇÃO (RF_posicao_rv) ---
-    v_max_pos: float = 0.06             # antes 0.15 (arrancada mais suave)
+    v_max_pos: float = 0.1             # antes 0.15 (arrancada mais suave)
     w_max_pos: float = 0.4              # antes 1.0
 
     # --- Saturações: controlador de POSTURA (RF_postura_rv) ---
-    v_max_post: float = 0.06            # antes 0.2
+    v_max_post: float = 0.1            # antes 0.2
     w_max_post: float = 0.4             # antes 0.7
     alpha_max_post: float = mt.pi / 4.0  # abertura máxima da curva de chegada
     w_min_alinhar: float = 0.08         # vence a zona morta dos motores
